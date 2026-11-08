@@ -49,32 +49,24 @@ final class Token implements \Stringable
 		self::EndOfFile => 'EndOfFile',
 	];
 
-	/** @var list<Trivia> */
-	public private(set) array $leadingTrivia;
-
-	/** @var list<Trivia> */
-	public private(set) array $trailingTrivia;
-
 	/** The node the token belongs to; only the tree writes it. */
 	public private(set) ?Node $parent = null;
 
 
 	/**
-	 * @param  list<Trivia>  $leadingTrivia
-	 * @param  list<Trivia>  $trailingTrivia
 	 * @internal the lexer makes the tokens as it reads them, unchecked; elsewhere a token is made by fromText()
 	 */
 	public function __construct(
 		/** One of the constants of the class, by which it is told apart from the text in `is()`. */
 		public readonly int $kind,
 		public private(set) string $text,
-		array $leadingTrivia = [],
-		array $trailingTrivia = [],
+		/** @var list<Trivia> */
+		public private(set) array $leadingTrivia = [],
+		/** @var list<Trivia> */
+		public private(set) array $trailingTrivia = [],
 		/** Where the token stood in the source it was read from; null for a token made otherwise. */
 		public readonly ?Position $origin = null,
 	) {
-		$this->leadingTrivia = $leadingTrivia;
-		$this->trailingTrivia = $trailingTrivia;
 	}
 
 
