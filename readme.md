@@ -79,7 +79,7 @@ note: '''
 ```
 
 JSON is a subset of NEON, except for a colon at the start of a line glued to its value
-(`"a"` + new line + `:1`), which NEON reads as a literal. The format is described in the [manual](https://doc.nette.org/en/neon/format),
+(`"a"` + new line + `:1`), which NEON reads as a literal. The format is described in the [manual](https://neon.nette.org/en/format),
 and you can [try it in the sandbox](https://fiddle.nette.org/neon/).
 
 ▶ Runnable examples: [examples/edge-cases](examples/edge-cases/)
@@ -266,4 +266,4 @@ Documentation
 =============
 
 The [examples](examples/) are the documentation of the API, each chapter with the real output of
-its programs. The format itself is documented in the [Nette manual](https://doc.nette.org/en/neon).
+its programs. The format itself is documented in the [manual](https://neon.nette.org/en/format).
