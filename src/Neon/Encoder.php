@@ -18,7 +18,7 @@ use const JSON_THROW_ON_ERROR, JSON_UNESCAPED_SLASHES, JSON_UNESCAPED_UNICODE;
  */
 final class Encoder
 {
-	#[\Deprecated]
+	#[\Deprecated(since: '3.3.1')]
 	public const BLOCK = true;
 
 	/** @var list<array{?int, bool}> the containers on the way to the value: the id of an object, whether it is an array */

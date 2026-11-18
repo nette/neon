@@ -17,10 +17,10 @@ final class Neon
 	/** The value of an entity that represents a chain; its attributes are the links. */
 	public const Chain = '!!chain';
 
-	#[\Deprecated('use Neon::Chain')]
+	#[\Deprecated('use Neon::Chain', since: '3.4')]
 	public const CHAIN = self::Chain;
 
-	#[\Deprecated('use Neon::encode(..., blockMode: true)')]
+	#[\Deprecated('use Neon::encode(..., blockMode: true)', since: '3.4')]
 	public const BLOCK = true;
 
 
