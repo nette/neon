@@ -1,6 +1,9 @@
 [NEON](https://ne-on.org): Nette Object Notation
 ================================================
 
+> [!WARNING]
+> Version 3.0 has reached its end of support. Please upgrade to the [latest version](https://github.com/nette/neon).
+
 Introduction
 ------------
 
