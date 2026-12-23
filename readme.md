@@ -1,6 +1,9 @@
 [NEON](http://ne-on.org): Nette Object Notation
 ===============================================
 
+> [!WARNING]
+> Version 2.4 has reached its end of support. Please upgrade to the [latest version](https://github.com/nette/neon).
+
 NEON is very similar to YAML.The main difference is that the NEON supports "entities"
 (so can be used e.g. to parse phpDoc annotations) and tab characters for indentation.
 NEON syntax is a little simpler and the parsing is faster.
