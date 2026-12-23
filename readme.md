@@ -1,6 +1,9 @@
 [NEON](http://ne-on.org): Nette Object Notation
 ===============================================
 
+> [!WARNING]
+> Version 2.2 has reached its end of support. Please upgrade to the [latest version](https://github.com/nette/neon).
+
 [![Downloads this Month](https://img.shields.io/packagist/dm/nette/neon.svg)](https://packagist.org/packages/nette/neon)
 [![Build Status](https://travis-ci.org/nette/neon.svg?branch=v2.2)](https://travis-ci.org/nette/neon)
 
