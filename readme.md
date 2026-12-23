@@ -97,6 +97,13 @@ It requires PHP 8.4 up to 8.6 with the `json` and `mbstring` extensions.
 
  <!---->
 
+Supported Versions
+==================
+
+Version **4.0** is supported, version **3.4** receives security fixes only. Versions 3.3 and older have reached their end of support and receive no further fixes.
+
+ <!---->
+
 Decoding and encoding
 =====================
 
