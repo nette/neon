@@ -20,7 +20,7 @@ final class Lexer
 	/**
 	 * The scanner as one expression. The alternatives are tried in order: a string before a literal, because
 	 * a quote cannot start a literal; a literal before a char, because `:` and `-` followed by a character of a
-	 * literal start one; anything else is unexpected, so that the matches always cover the whole input.
+	 * literal start one; anything else is unexpected up to the end, so that the matches always cover the whole input.
 	 */
 	private const Pattern = <<<'XX'
 		~(?:
@@ -48,7 +48,7 @@ final class Lexer
 				| (?: [ \t] | \r(?!\n) )++ (?= [^#,:=\]})( \t\r\n] )
 			)*+ (*MARK:Literal)
 			| [,:=\[\]{}()\-] (*MARK:Char)
-			| [\s\S] (*MARK:Unexpected)
+			| [\s\S]++ (*MARK:Unexpected)
 		)~Axu
 		XX;
 

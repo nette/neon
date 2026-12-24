@@ -88,8 +88,9 @@ meaning: token properties are `public private(set)`, slots of nodes `public prot
 
 - One PCRE expression realizes the scanner of the spec. `preg_match_all` with `PREG_SET_ORDER`,
   alternatives tagged by `(*MARK)` with the name of the kind; the order of the alternatives is
-  explained at the expression. The last alternative catches any unexpected character, so the matches
-  always cover the whole input; a gap is a `LogicException`, never a silent end.
+  explained at the expression. The last alternative catches any unexpected character with the rest of
+  the input, so the matches always cover the whole input and the scan ends with the first error; a gap
+  is a `LogicException`, never a silent end.
 - **A PCRE failure is not a syntax error.** `preg_last_error()` is checked and a failure is a
   `\RuntimeException`, which the linter reports as a tool failure (exit 2). PCRE limits are never
   raised for the user.
