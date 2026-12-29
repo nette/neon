@@ -26,6 +26,17 @@ test('tokens and trivia of megabytes', function () {
 });
 
 
+test('position of an invalid byte after megabytes', function () {
+	foreach (['a', 'č'] as $char) {
+		Assert::exception(
+			fn() => new Lexer()->tokenize("a\n" . str_repeat($char, 2_000_000) . "\xFF" . $char),
+			Exception::class,
+			'Invalid UTF-8 sequence. on line 2 at column 2000001',
+		);
+	}
+});
+
+
 test('many unclosed multiline strings', function () {
 	foreach (["'''" => "'''", '"""' => '"'] as $opening => $unexpected) {
 		$start = hrtime(true);

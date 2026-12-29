@@ -85,8 +85,8 @@ final class Lexer
 	public function tokenize(string $input, bool $origin = true): array
 	{
 		if (!preg_match('##u', $input)) {
-			preg_match('~(?:' . self::Utf8Char . ')*+~A', $input, $m);
-			throw new Exception('Invalid UTF-8 sequence.', new Position()->advance($m[0] ?? ''));
+			$rest = preg_replace('~' . self::Utf8Char . '~A', '', $input); // a match per sequence never reaches the limits of PCRE
+			throw new Exception('Invalid UTF-8 sequence.', new Position()->advance(substr($input, 0, -strlen($rest))));
 		}
 
 		preg_match_all(self::Pattern, $input, $matches, PREG_SET_ORDER);
