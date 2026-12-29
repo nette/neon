@@ -22,3 +22,11 @@ overrides:
 		use:
 			- compilerOptimizations
 			- deprecations
+
+	- # null means that preg failed, which must not pass as an empty string
+		paths: [src/Neon/Node/StringNode.php]
+		upgrading: {php: {nullArgument: keep}}
+
+	- # the position is null only in a node created by hand, never in a parsed one
+		paths: [src/Neon/Parser.php]
+		upgrading: {php: {nullArrayKey: keep}}

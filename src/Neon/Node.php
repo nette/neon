@@ -10,7 +10,6 @@ namespace Nette\Neon;
 
 /**
  * Base class for all AST nodes produced by the NEON parser.
- *
  * @implements \IteratorAggregate<Node>
  */
 abstract class Node implements \IteratorAggregate

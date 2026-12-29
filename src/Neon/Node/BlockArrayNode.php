@@ -7,8 +7,6 @@
 
 namespace Nette\Neon\Node;
 
-use function count;
-
 
 /** @internal */
 final class BlockArrayNode extends ArrayNode
@@ -21,7 +19,7 @@ final class BlockArrayNode extends ArrayNode
 
 	public function toString(): string
 	{
-		if (count($this->items) === 0) {
+		if ($this->items === []) {
 			return '[]';
 		}
 
