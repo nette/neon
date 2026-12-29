@@ -71,9 +71,9 @@ final readonly class Trivia
 	private static function classify(string $text): ?int
 	{
 		return match (true) {
-			(bool) preg_match('~^(?:[ \t]|\r(?!\n))++$~D', $text) => self::Whitespace,
+			(bool) preg_match('~^(?:[ \t]++|\r(?!\n))++$~D', $text) => self::Whitespace,
 			$text === "\n" || $text === "\r\n" => self::LineEnding,
-			(bool) preg_match('~^\#(?:[^\r\n]|\r(?!\n))*+$~Du', $text) => self::Comment,
+			(bool) preg_match('~^\#(?:[^\r\n]++|\r(?!\n))*+$~Du', $text) => self::Comment,
 			$text === "\u{FEFF}" => self::ByteOrderMark,
 			default => null,
 		};
