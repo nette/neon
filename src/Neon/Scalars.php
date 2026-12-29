@@ -29,6 +29,7 @@ final class Scalars
 	private const PatternInteger = '~^[+-]?\d+$~D';
 	private const PatternDecimal = '~^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$~D';
 	private const PatternBase = '~^0(?:x[0-9a-fA-F]+|o[0-7]+|b[01]+)$~D';
+	private const PatternTooLong = '~^(?:[+-]?\d{257,}+|0x[0-9a-fA-F]{257,}+|0o[0-7]{257,}+|0b[01]{257,}+)$~D';
 	private const PatternDate = '~^(\d{4})-(\d\d?)-(\d\d?)(?:(?:[Tt]| +)(\d\d?):(\d\d):(\d\d)(?:\.(\d*))? *(Z|[-+]\d\d?(?::?\d\d)?)?)?$~D';
 
 	private const Escapes = [
@@ -56,6 +57,13 @@ final class Scalars
 			return (float) $text;
 		}
 		return null;
+	}
+
+
+	/** Whether the literal is an integer of more than 256 digits, which is not allowed. */
+	public static function isTooLongNumber(string $text): bool
+	{
+		return (bool) preg_match(self::PatternTooLong, $text);
 	}
 
 

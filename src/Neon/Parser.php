@@ -29,7 +29,7 @@ final class Parser
 
 	private TokenStream $stream;
 	private int $depth = 0;
-	private bool $tooDeep = false;
+	private bool $limitExceeded = false;
 
 
 	/**
@@ -39,7 +39,7 @@ final class Parser
 	{
 		$this->stream = $stream = new TokenStream(new Lexer()->tokenize($input, $origin));
 		$this->depth = 0;
-		$this->tooDeep = false;
+		$this->limitExceeded = false;
 
 		while ($stream->tryConsumeNewline());
 		$value = $this->parseBlock($stream->getIndentation());
@@ -87,7 +87,7 @@ final class Parser
 		try {
 			return $this->parseBlock($indent);
 		} catch (Exception $e) {
-			if (!$this->tooDeep && $resolved !== null && str_ends_with($resolved, "\t") && $line) {
+			if (!$this->limitExceeded && $resolved !== null && str_ends_with($resolved, "\t") && $line) {
 				$this->stream->reset($line);
 				$this->stream->throwUnexpected('Invalid combination of tabs and spaces');
 			}
@@ -197,7 +197,7 @@ final class Parser
 				$node = new StringNode($token);
 				break;
 			case Token::Literal:
-				$node = new LiteralNode($stream->consume());
+				$node = $this->createLiteral($stream->consume());
 				break;
 			case Token::OpenBracket:
 			case Token::OpenParen:
@@ -219,7 +219,7 @@ final class Parser
 		$this->checkEntityHead($node);
 		$entities = [new EntityNode($node, $this->parseBraces())];
 		while ($token = $stream->tryConsume(Token::Literal)) {
-			$head = new LiteralNode($token);
+			$head = $this->createLiteral($token);
 			$this->checkEntityHead($head);
 			if ($stream->is(Token::OpenParen)) {
 				$entities[] = new EntityNode($head, $this->parseBraces());
@@ -232,6 +232,16 @@ final class Parser
 		return count($entities) === 1
 			? $entities[0]
 			: new EntityChainNode($entities);
+	}
+
+
+	private function createLiteral(Token $token): LiteralNode
+	{
+		if (Scalars::isTooLongNumber($token->text)) {
+			$this->limitExceeded = true;
+			throw new Exception('Too long number', $token->origin);
+		}
+		return new LiteralNode($token);
 	}
 
 
@@ -321,7 +331,7 @@ final class Parser
 	private function enter(Token $token): void
 	{
 		if (++$this->depth > self::MaxDepth) {
-			$this->tooDeep = true;
+			$this->limitExceeded = true;
 			throw new Exception('Too deep nesting', $token->origin);
 		}
 	}

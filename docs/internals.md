@@ -133,6 +133,8 @@ meaning: token properties are `public private(set)`, slots of nodes `public prot
   calls it for validity, the evaluator for values. Nothing is cached in nodes; `toValue()` computes
   afresh every time and returns fresh `Entity` objects.
 - Keys are 64-bit whatever the platform (`Scalars::IntMax`).
+- An integer has at most 256 digits, which bounds the quadratic conversion between bases. The parser checks
+  it for every literal (`Scalars::isTooLongNumber()`); evaluating relies on that and does not check it again.
 - `Evaluator` is the extension point (the DI container uses it). Subclasses override
   `evaluateLiteral()`, `evaluateString()`, `evaluateEntity()`, `evaluateChain()` and
   `evaluateItem()`; the `Place` tells a value from a key, a head of an entity and a link of a chain,

@@ -31,6 +31,19 @@ test('literals', function () {
 });
 
 
+test('the limit of digits', function () {
+	foreach (['', '+', '-', '0x', '0o', '0b'] as $prefix) {
+		Assert::false(Scalars::isTooLongNumber($prefix . str_repeat('1', 256)), $prefix);
+		Assert::true(Scalars::isTooLongNumber($prefix . str_repeat('1', 257)), $prefix);
+	}
+	Assert::true(Scalars::isTooLongNumber(str_repeat('0', 100_000)));
+	Assert::false(Scalars::isTooLongNumber(str_repeat('1', 100_000) . '.0'));
+	Assert::false(Scalars::isTooLongNumber(str_repeat('1', 100_000) . 'e1'));
+	Assert::false(Scalars::isTooLongNumber('-0x' . str_repeat('1', 100_000)));
+	Assert::false(Scalars::isTooLongNumber(str_repeat('a', 100_000)));
+});
+
+
 test('dates, and literals shaped as dates that make no date', function () {
 	Assert::equal(new DateTimeImmutable('2016-06-03T19:00:00+02:00'), Scalars::evaluateLiteral('2016-06-03 19:00:00 +0200'));
 	Assert::equal(new DateTimeImmutable('2016-06-03T19:00:00.5Z'), Scalars::evaluateLiteral('2016-06-03T19:00:00.5Z'));
