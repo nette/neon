@@ -166,7 +166,6 @@ final class Editor
 		$finalLineEnding = $old ? self::hasLineEnding($old->getLastToken()->trailingTrivia) : $headEnds;
 
 		if ($node === null) {
-			assert($old !== null);
 			if (!$oldOnOwnLine) {
 				self::trail($head, $old->getLastToken()->trailingTrivia);
 			} elseif (!$finalLineEnding) {
