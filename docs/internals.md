@@ -105,6 +105,8 @@ escape errors — `StringNode::parse` throws those position-less, but
 `Parser::parseValue` catches and re-throws them through `TokenStream::error`, which
 adds the position. One exception to the rule: the lexer's invalid-UTF-8 error
 (`Invalid UTF-8 sequence.`) is thrown directly and carries no position at all.
+A failure of PCRE itself, such as an exhausted limit, says nothing about the input
+and is a `\RuntimeException`.
 Encoding is more lenient: an **invalid UTF-8 string is not an exception** — the
 encoder emits an `E_USER_WARNING` and substitutes U+FFFD. (A dedicated
 `SyntaxErrorException` subclass is a proposed idea, not yet in code — do not assume

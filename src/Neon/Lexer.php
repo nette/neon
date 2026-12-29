@@ -53,7 +53,9 @@ final class Lexer
 		$pattern = '~(' . implode(')|(', self::Patterns) . ')~Amixu';
 		$res = preg_match_all($pattern, $input, $matches, PREG_SET_ORDER);
 		if ($res === false) {
-			throw new Exception('Invalid UTF-8 sequence.');
+			throw preg_last_error() === PREG_BAD_UTF8_ERROR
+				? new Exception('Invalid UTF-8 sequence.')
+				: new \RuntimeException('The lexer failed: ' . preg_last_error_msg());
 		}
 
 		$types = array_keys(self::Patterns);

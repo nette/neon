@@ -25,3 +25,12 @@ Assert::exception(
 	Nette\Neon\Exception::class,
 	"Unexpected ''aaa%a%' on line 1 at column 1",
 );
+
+
+// a failure of PCRE is not an error of the input
+ini_set('pcre.backtrack_limit', '10');
+Assert::exception(
+	fn() => Neon::decode("'''\n" . str_repeat("a\n", 1000) . "'''"),
+	RuntimeException::class,
+	'The lexer failed: %a%',
+);
