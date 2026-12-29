@@ -16,9 +16,12 @@ final class Parser
 	/** prevents stack overflow on deeply nested input */
 	private const MaxDepth = 500;
 
+	/** integer of more than 256 digits, prevents quadratic time of the conversion between bases */
+	private const PatternTooLong = '#(?:[+-]?\d{257,}+|0x[0-9a-fA-F]{257,}+|0o[0-7]{257,}+|0b[01]{257,}+)$#DA';
+
 	private TokenStream $tokens;
 	private int $depth = 0;
-	private bool $tooDeep = false;
+	private bool $limitExceeded = false;
 
 	/** @var list<int> */
 	private array $posToLine = [];
@@ -29,7 +32,7 @@ final class Parser
 	{
 		$this->tokens = $tokens;
 		$this->depth = 0;
-		$this->tooDeep = false;
+		$this->limitExceeded = false;
 		$this->initLines();
 
 		while ($this->tokens->consume(Token::Newline));
@@ -161,7 +164,7 @@ final class Parser
 		try {
 			return $this->parseBlock($indent . "\t");
 		} catch (Exception $e) {
-			if ($line === null || $this->tokens->getPos() < $line || $this->tooDeep) {
+			if ($line === null || $this->tokens->getPos() < $line || $this->limitExceeded) {
 				throw $e;
 			}
 
@@ -206,6 +209,7 @@ final class Parser
 				$this->tokens->error($e->getMessage(), $this->tokens->getPos() - 1);
 			}
 		} elseif ($token = $this->tokens->consume(Token::Literal)) {
+			$this->checkNumberLength($token);
 			$pos = $this->tokens->getPos() - 1;
 			$node = new Node\LiteralNode(Node\LiteralNode::parse($token->value, $this->tokens->isNext(':', '=')));
 			$this->injectPos($node, $pos);
@@ -231,6 +235,7 @@ final class Parser
 		$entities[] = $this->injectPos(new Node\EntityNode($node, $attributes->items), $node->startTokenPos, $attributes->endTokenPos);
 
 		while ($token = $this->tokens->consume(Token::Literal)) {
+			$this->checkNumberLength($token);
 			$valueNode = new Node\LiteralNode(Node\LiteralNode::parse($token->value));
 			$this->injectPos($valueNode, $this->tokens->getPos() - 1);
 			if ($this->tokens->isNext('(')) {
@@ -252,6 +257,16 @@ final class Parser
 	}
 
 
+	/** Checks the length of a number in the literal just consumed. */
+	private function checkNumberLength(Token $literal): void
+	{
+		if (preg_match(self::PatternTooLong, $literal->value)) {
+			$this->limitExceeded = true;
+			$this->tokens->error('Too long number', $this->tokens->getPos() - 1);
+		}
+	}
+
+
 	private function parseBraces(): Node\InlineArrayNode
 	{
 		$depth = $this->depth;
@@ -268,7 +283,7 @@ final class Parser
 	private function enter(int $pos): void
 	{
 		if (++$this->depth > self::MaxDepth) {
-			$this->tooDeep = true;
+			$this->limitExceeded = true;
 			$this->tokens->error('Too deep nesting', $pos);
 		}
 	}

@@ -54,5 +54,5 @@ parameters:
 			path: src/Neon/Parser.php
 		-   # defensive `&&` and `if` checks after token validation
 			message: '#^(Left side of && is always true|If condition is always true)\.$#'
-			count: 2
+			count: 1
 			path: src/Neon/Parser.php

@@ -244,6 +244,47 @@ Assert::exception(
 );
 
 
+Assert::same(str_repeat('9', 256), Neon::decode(str_repeat('9', 256)));
+Assert::same(
+	'115792089237316195423570985008687907853269984665640564039457584007913129639935',
+	Neon::decode('0b' . str_repeat('1', 256)),
+);
+
+
+foreach (['', '+', '-', '0x', '0o', '0b'] as $prefix) {
+	Assert::exception(
+		fn() => Neon::decode("a:\n\t- $prefix" . str_repeat('1', 257)),
+		Nette\Neon\Exception::class,
+		'Too long number on line 2 at column 4',
+	);
+}
+
+
+Assert::exception(
+	fn() => Neon::decode(str_repeat('0', 100_000) . ': key'),
+	Nette\Neon\Exception::class,
+	'Too long number on line 1 at column 1',
+);
+
+
+Assert::exception(
+	fn() => Neon::decode('a() ' . str_repeat('1', 257)),
+	Nette\Neon\Exception::class,
+	'Too long number on line 1 at column 5',
+);
+
+
+// it is not reported as a wrong indentation of the block
+Assert::exception(
+	fn() => Neon::decode("- a: 1\n\tb: " . str_repeat('1', 257)),
+	Nette\Neon\Exception::class,
+	'Too long number on line 2 at column 5',
+);
+
+
+Assert::same(str_repeat('1', 100_000) . 'x', Neon::decode(str_repeat('1', 100_000) . 'x'));
+
+
 // column is counted in characters, not bytes
 Assert::exception(
 	fn() => Neon::decode('žluťoučký: ]'),
